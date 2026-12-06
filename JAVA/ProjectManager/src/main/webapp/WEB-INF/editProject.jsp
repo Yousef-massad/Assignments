@@ -1,87 +1,141 @@
-
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Edit Project</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Project | Christmas Projects</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<body class="min-h-screen bg-[#f8f1e9] text-[#32121d]">
 
-<div class="bg-white p-8 rounded-xl shadow-md w-full max-w-lg">
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <span class="absolute top-16 left-[12%] text-white text-2xl animate-bounce">❄</span>
+    <span class="absolute top-40 right-[15%] text-white text-xl animate-pulse">✦</span>
+    <span class="absolute bottom-10 right-[5%] text-5xl opacity-50">🎄</span>
+</div>
 
-    <h1 class="text-3xl font-bold mb-6">Edit Project</h1>
+<div class="relative">
 
-    <!-- Validation Errors -->
-    <c:if test="${not empty errors}">
-        <div class="bg-red-100 text-red-700 p-3 rounded mb-4">
-            <c:forEach var="error" items="${errors}">
-                <p>${error.defaultMessage}</p>
-            </c:forEach>
-        </div>
-    </c:if>
-
-    <form action="/projects/${project.id}/edit" method="POST" class="space-y-4">
-
-        <!-- Project Title -->
-        <div>
-            <label class="block mb-1">Project Title</label>
-            <input
-                type="text"
-                name="title"
-                value="${project.title}"
-                required
-                class="w-full p-3 border rounded"
-            >
-        </div>
-
-        <!-- Description -->
-        <div>
-            <label class="block mb-1">Description</label>
-            <textarea
-                name="description"
-                required
-                class="w-full p-3 border rounded"
-            >${project.description}</textarea>
-        </div>
-
-        <!-- Due Date -->
-        <div>
-            <label class="block mb-1">Due Date</label>
-            <input
-                type="date"
-                name="dueDate"
-                value="${project.dueDate}"
-                min="<%= java.time.LocalDate.now() %>"
-                required
-                class="w-full p-3 border rounded"
-            >
-        </div>
-
-        <!-- Buttons -->
-        <div class="flex gap-3">
-
-            <button
-                type="submit"
-                class="bg-purple-700 text-white px-5 py-2 rounded hover:bg-purple-800"
-            >
-                Update Project
-            </button>
-
-            <a
-                href="/dashboard"
-                class="bg-gray-300 px-5 py-2 rounded hover:bg-gray-400"
-            >
-                Cancel
+    <header class="bg-gradient-to-r from-[#32121d] to-[#72243b]
+                   border-b border-[#c6a15b]/60 shadow-lg">
+        <div class="max-w-6xl mx-auto px-5 py-5 flex justify-between items-center">
+            <a href="/dashboard" class="text-white font-serif text-2xl">
+                <span class="text-[#e5c98e]">✦</span> Christmas Projects
             </a>
 
+            <a href="/dashboard"
+               class="text-sm text-[#ead8d2] hover:text-[#e5c98e] transition">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-5 py-12">
+
+        <div class="text-center mb-8">
+            <div class="text-5xl mb-4">✨</div>
+
+            <p class="text-xs uppercase tracking-[0.3em] text-[#9b7540] font-bold">
+                Keep things up to date
+            </p>
+
+            <h1 class="font-serif text-4xl md:text-5xl mt-3">
+                Edit Project
+            </h1>
+
+            <p class="text-[#806f6d] mt-3">
+                Update your project information.
+            </p>
         </div>
 
-    </form>
+        <section class="bg-[#fffdf9] rounded-3xl border border-[#e5d5bd]
+                        shadow-xl p-7 md:p-10">
 
+            <div class="flex items-center gap-3 mb-7">
+                <span class="text-2xl text-[#c6a15b]">✦</span>
+                <h2 class="font-serif text-2xl">Project Information</h2>
+            </div>
+
+            <c:if test="${not empty errors}">
+                <div class="bg-red-50 border border-red-200 text-red-700
+                            rounded-xl p-4 mb-6 text-sm">
+                    <c:forEach var="error" items="${errors}">
+                        <p>${error}</p>
+                    </c:forEach>
+                </div>
+            </c:if>
+
+            <form action="/projects/${project.id}/edit" method="POST"
+                  class="space-y-6">
+
+                <div>
+                    <label for="title" class="block text-sm font-bold mb-2">
+                        Project Title
+                    </label>
+
+                    <input id="title" name="title" type="text"
+                           value="${project.title}" required
+                           class="w-full rounded-xl border border-[#e5d5bd]
+                                  bg-[#fffefa] px-4 py-3 outline-none
+                                  focus:border-[#c6a15b]
+                                  focus:ring-4 focus:ring-[#c6a15b]/20">
+                </div>
+
+                <div>
+                    <label for="description" class="block text-sm font-bold mb-2">
+                        Description
+                    </label>
+
+                    <textarea id="description" name="description"
+                              rows="5" required
+                              class="w-full rounded-xl border border-[#e5d5bd]
+                                     bg-[#fffefa] px-4 py-3 outline-none resize-y
+                                     focus:border-[#c6a15b]
+                                     focus:ring-4 focus:ring-[#c6a15b]/20">${project.description}</textarea>
+                </div>
+
+                <div>
+                    <label for="dueDate" class="block text-sm font-bold mb-2">
+                        Due Date
+                    </label>
+
+                    <input id="dueDate" name="dueDate" type="date"
+                           value="${project.dueDate}"
+                           min="<%= java.time.LocalDate.now() %>"
+                           required
+                           class="w-full rounded-xl border border-[#e5d5bd]
+                                  bg-[#fffefa] px-4 py-3 outline-none
+                                  focus:border-[#c6a15b]
+                                  focus:ring-4 focus:ring-[#c6a15b]/20">
+                </div>
+
+                <div class="border-t border-[#eadfce] pt-6 flex flex-col-reverse sm:flex-row
+                            justify-end gap-3">
+
+                    <a href="/dashboard"
+                       class="text-center rounded-xl border border-[#c6a15b]
+                              px-6 py-3 font-semibold text-[#785a28]
+                              hover:bg-[#f8f1e9] transition">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="rounded-xl bg-gradient-to-r from-[#8f263d] to-[#641b31]
+                                   px-7 py-3 font-bold text-white shadow-lg
+                                   hover:brightness-110 transition">
+                        Save Changes ✦
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+    </main>
 </div>
 
 </body>

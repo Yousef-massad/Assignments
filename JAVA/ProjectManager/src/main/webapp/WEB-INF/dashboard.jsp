@@ -1,146 +1,267 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Project Manager Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Christmas Projects</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen">
+<body class="min-h-screen bg-[#f8f1e9] text-[#32121d]">
 
-<div class="max-w-6xl mx-auto p-8">
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <span class="absolute top-24 left-[8%] text-white text-xl animate-bounce">❄</span>
+    <span class="absolute top-52 left-[42%] text-white text-lg animate-pulse">✦</span>
+    <span class="absolute top-32 right-[12%] text-white text-2xl animate-bounce">❄</span>
+    <span class="absolute bottom-10 right-[4%] text-5xl opacity-50">🎄</span>
+    <span class="absolute bottom-10 left-[3%] text-5xl opacity-50">🎄</span>
+</div>
 
-    <!-- Header -->
-    <div class="flex justify-between items-center mb-8">
+<div class="relative">
 
-        <div>
-            <h1 class="text-3xl font-bold">Project Manager</h1>
-            <p class="text-gray-500">Welcome, ${currentUser.firstName}</p>
-        </div>
+    <header class="bg-gradient-to-r from-[#32121d] via-[#501a2c] to-[#72243b]
+                   text-white border-b border-[#c6a15b]/60 shadow-xl">
 
-        <div class="flex gap-3">
-            <a href="/projects/new"
-               class="bg-purple-700 text-white px-5 py-2 rounded">
-                New Project
+        <div class="max-w-7xl mx-auto px-5 py-5 flex flex-wrap
+                    items-center justify-between gap-4">
+
+            <a href="/dashboard" class="flex items-center gap-3">
+                <span class="text-3xl text-[#e5c98e]">✦</span>
+                <span class="font-serif text-2xl">Christmas Projects</span>
             </a>
 
-            <a href="/logout"
-               class="bg-red-600 text-white px-5 py-2 rounded">
-                Logout
-            </a>
+            <div class="flex items-center gap-5">
+                <span class="text-sm text-[#ead8d2]">
+                    Welcome, <strong class="text-white">${currentUser.firstName}</strong>
+                </span>
+
+                <a href="/logout"
+                   class="rounded-xl border border-[#c6a15b]/70 px-4 py-2
+                          text-sm hover:bg-[#c6a15b] hover:text-[#32121d] transition">
+                    Logout
+                </a>
+            </div>
         </div>
+    </header>
 
-    </div>
+    <main class="max-w-7xl mx-auto px-5 py-10">
 
-    <!-- Joined Projects -->
-    <div class="bg-white p-6 rounded-xl shadow mb-8">
+        <!-- Welcome Banner -->
+        <section class="relative overflow-hidden rounded-3xl
+                        bg-gradient-to-r from-[#32121d] via-[#571d30] to-[#7d263d]
+                        text-white p-8 md:p-12 shadow-xl mb-12">
 
-        <h2 class="text-xl font-bold mb-4">My Projects</h2>
+            <div class="absolute right-8 top-4 text-8xl opacity-10">🎄</div>
+            <div class="absolute right-36 bottom-0 text-6xl opacity-10">✦</div>
 
-        <table class="w-full text-left">
+            <div class="relative">
+                <p class="text-xs uppercase tracking-[0.3em] text-[#e5c98e]">
+                    Your workspace
+                </p>
 
-            <thead>
-            <tr class="border-b">
-                <th class="p-3">Project</th>
-                <th class="p-3">Due Date</th>
-                <th class="p-3">Team Lead</th>
-                <th class="p-3">Action</th>
-            </tr>
-            </thead>
+                <h1 class="font-serif text-4xl md:text-5xl mt-3">
+                    Good things are happening.
+                </h1>
 
-            <tbody>
-            <c:forEach var="project" items="${joinedProjects}">
-                <tr class="border-b">
+                <p class="text-[#ead8d2] mt-4 max-w-xl leading-7">
+                    Manage your projects, collaborate with your team,
+                    and keep your goals moving forward.
+                </p>
 
-                    <td class="p-3">
-                        <a href="/projects/${project.id}"
-                           class="text-purple-700">
+                <a href="/projects/new"
+                   class="inline-block mt-7 rounded-xl bg-gradient-to-r
+                          from-[#e5c98e] to-[#c6a15b] px-6 py-3
+                          font-bold text-[#32121d] shadow-lg
+                          hover:brightness-110 hover:-translate-y-1 transition">
+                    + Create New Project
+                </a>
+            </div>
+        </section>
+
+        <!-- Joined Projects -->
+        <section class="mb-14">
+
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-[#9b7540] font-bold">
+                        Your commitments
+                    </p>
+                    <h2 class="font-serif text-3xl mt-2">My Projects</h2>
+                </div>
+
+                <span class="rounded-full bg-[#ead9b9] text-[#785a28]
+                             px-4 py-2 text-xs font-bold">
+                    Joined Projects
+                </span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <c:forEach var="project" items="${joinedProjects}">
+
+                    <article class="bg-[#fffdf9] rounded-2xl border border-[#e5d5bd]
+                                    shadow-lg p-6 hover:-translate-y-1
+                                    hover:shadow-xl transition">
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-wider
+                                         text-[#9b7540] font-bold">
+                                Team Project
+                            </span>
+                            <span class="text-2xl text-[#c6a15b]">✦</span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl mt-5 text-[#32121d]">
                             ${project.title}
-                        </a>
-                    </td>
+                        </h3>
 
-                    <td class="p-3">${project.dueDate}</td>
+                        <div class="mt-4 space-y-2 text-sm text-[#806f6d]">
+                            <p>
+                                <span class="text-[#9b7540]">Due date:</span>
+                                ${project.dueDate}
+                            </p>
+                            <p>
+                                <span class="text-[#9b7540]">Team Lead:</span>
+                                ${project.teamLead.firstName}
+                            </p>
+                        </div>
 
-                    <td class="p-3">
-                        ${project.teamLead.firstName}
-                    </td>
+                        <div class="border-t border-[#eadfce] my-5"></div>
 
-                    <td class="p-3">
-                        <c:choose>
+                        <div class="flex flex-wrap gap-2">
 
-                            <c:when test="${project.teamLead.id == currentUser.id}">
+                            <a href="/projects/${project.id}"
+                               class="rounded-lg border border-[#c6a15b] px-4 py-2
+                                      text-sm font-semibold text-[#785a28]
+                                      hover:bg-[#c6a15b] hover:text-white transition">
+                                View
+                            </a>
+
+                            <c:if test="${project.teamLead.id == currentUser.id}">
                                 <a href="/projects/${project.id}/edit"
-                                   class="text-blue-600">
+                                   class="rounded-lg bg-[#8f263d] px-4 py-2
+                                          text-sm font-semibold text-white
+                                          hover:bg-[#6f1d32] transition">
                                     Edit
                                 </a>
-                            </c:when>
+                            </c:if>
 
-                            <c:otherwise>
+                            <c:if test="${project.teamLead.id != currentUser.id}">
                                 <form action="/projects/${project.id}/leave" method="POST">
-                                    <button type="submit" class="text-red-600">
-                                        Leave Team
+                                    <button type="submit"
+                                            class="rounded-lg border border-red-200
+                                                   px-4 py-2 text-sm font-semibold
+                                                   text-red-700 hover:bg-red-50 transition">
+                                        Leave
                                     </button>
                                 </form>
-                            </c:otherwise>
+                            </c:if>
 
-                        </c:choose>
-                    </td>
+                        </div>
+                    </article>
 
-                </tr>
-            </c:forEach>
-            </tbody>
+                </c:forEach>
 
-        </table>
+                <c:if test="${empty joinedProjects}">
+                    <div class="col-span-full bg-[#fffdf9] rounded-2xl
+                                border border-[#e5d5bd] p-10 text-center shadow">
+                        <div class="text-5xl mb-4">🎄</div>
+                        <h3 class="font-serif text-2xl">Your journey starts here</h3>
+                        <p class="text-[#806f6d] mt-2">
+                            Create a project or join an existing one.
+                        </p>
+                    </div>
+                </c:if>
 
-    </div>
+            </div>
+        </section>
 
-    <!-- Available Projects -->
-    <div class="bg-white p-6 rounded-xl shadow">
+        <!-- Available Projects -->
+        <section>
 
-        <h2 class="text-xl font-bold mb-4">Other Projects</h2>
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-[#9b7540] font-bold">
+                        Discover opportunities
+                    </p>
+                    <h2 class="font-serif text-3xl mt-2">Available Projects</h2>
+                </div>
 
-        <table class="w-full text-left">
+                <span class="rounded-full bg-[#ead9b9] text-[#785a28]
+                             px-4 py-2 text-xs font-bold">
+                    Join a Team
+                </span>
+            </div>
 
-            <thead>
-            <tr class="border-b">
-                <th class="p-3">Project</th>
-                <th class="p-3">Due Date</th>
-                <th class="p-3">Team Lead</th>
-                <th class="p-3">Action</th>
-            </tr>
-            </thead>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            <tbody>
-            <c:forEach var="project" items="${availableProjects}">
-                <tr class="border-b">
+                <c:forEach var="project" items="${availableProjects}">
 
-                    <td class="p-3">${project.title}</td>
+                    <article class="bg-[#fffdf9] rounded-2xl border border-[#e5d5bd]
+                                    shadow-lg p-6 hover:-translate-y-1
+                                    hover:shadow-xl transition">
 
-                    <td class="p-3">${project.dueDate}</td>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-wider
+                                         text-[#9b7540] font-bold">
+                                Open Project
+                            </span>
+                            <span class="text-2xl text-[#c6a15b]">✧</span>
+                        </div>
 
-                    <td class="p-3">
-                        ${project.teamLead.firstName}
-                    </td>
+                        <h3 class="font-serif text-2xl mt-5 text-[#32121d]">
+                            ${project.title}
+                        </h3>
 
-                    <td class="p-3">
+                        <div class="mt-4 space-y-2 text-sm text-[#806f6d]">
+                            <p>
+                                <span class="text-[#9b7540]">Due date:</span>
+                                ${project.dueDate}
+                            </p>
+                            <p>
+                                <span class="text-[#9b7540]">Team Lead:</span>
+                                ${project.teamLead.firstName}
+                            </p>
+                        </div>
+
+                        <div class="border-t border-[#eadfce] my-5"></div>
+
                         <form action="/projects/${project.id}/join" method="POST">
                             <button type="submit"
-                                    class="text-green-600">
-                                Join Team
+                                    class="w-full rounded-xl bg-gradient-to-r
+                                           from-[#8f263d] to-[#641b31] py-3
+                                           text-white font-bold shadow-md
+                                           hover:brightness-110 transition">
+                                Join Project ✦
                             </button>
                         </form>
-                    </td>
 
-                </tr>
-            </c:forEach>
-            </tbody>
+                    </article>
 
-        </table>
+                </c:forEach>
 
-    </div>
+                <c:if test="${empty availableProjects}">
+                    <div class="col-span-full bg-[#fffdf9] rounded-2xl
+                                border border-[#e5d5bd] p-10 text-center shadow">
+                        <div class="text-5xl mb-4">❄</div>
+                        <h3 class="font-serif text-2xl">No available projects</h3>
+                        <p class="text-[#806f6d] mt-2">
+                            There are currently no projects to join.
+                        </p>
+                    </div>
+                </c:if>
 
+            </div>
+        </section>
+
+        <footer class="text-center text-sm text-[#9b8983] mt-16">
+            <p>✦ Made with a little Christmas magic ✦</p>
+        </footer>
+
+    </main>
 </div>
 
 </body>

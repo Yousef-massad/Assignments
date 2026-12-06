@@ -1,49 +1,133 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Christmas Projects</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<body class="min-h-screen bg-[#f8f1e9] text-[#32121d]">
 
-<div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
-
-    <h1 class="text-3xl font-bold text-center mb-6">
-        Welcome Back
-    </h1>
-
-    <% if (request.getAttribute("error") != null) { %>
-        <p class="text-red-600 text-center mb-4">
-            <%= request.getAttribute("error") %>
-        </p>
-    <% } %>
-
-    <form action="/login" method="POST" class="space-y-4">
-
-        <input type="email" name="email"
-               placeholder="Email"
-               required class="w-full p-3 border rounded">
-
-        <input type="password" name="password"
-               placeholder="Password"
-               required class="w-full p-3 border rounded">
-
-        <button type="submit"
-                class="w-full bg-purple-700 text-white p-3 rounded hover:bg-purple-800">
-            Login
-        </button>
-
-    </form>
-
-    <p class="text-center mt-4">
-        Don't have an account?
-        <a href="/register" class="text-purple-700">Register</a>
-    </p>
-
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+    <span class="absolute top-12 left-[12%] text-white text-2xl animate-bounce">❄</span>
+    <span class="absolute top-40 left-[35%] text-white text-xl animate-pulse">✦</span>
+    <span class="absolute top-20 right-[12%] text-white text-3xl animate-bounce">❄</span>
+    <span class="absolute top-64 right-[30%] text-white text-lg animate-pulse">✧</span>
+    <span class="absolute bottom-16 left-[8%] text-4xl opacity-70">🎄</span>
+    <span class="absolute bottom-16 right-[8%] text-4xl opacity-70">🎄</span>
 </div>
+
+<main class="relative min-h-screen flex items-center justify-center px-4 py-10">
+
+    <div class="w-full max-w-5xl grid md:grid-cols-2 overflow-hidden rounded-3xl shadow-2xl">
+
+        <section class="bg-gradient-to-br from-[#32121d] via-[#571d30] to-[#7d263d]
+                        text-[#fff8ed] p-10 md:p-12 flex flex-col justify-between min-h-[540px]">
+
+            <div>
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl text-[#e5c98e]">✦</span>
+                    <span class="text-2xl font-serif">Christmas Projects</span>
+                </div>
+
+                <div class="h-px bg-gradient-to-r from-transparent via-[#c6a15b] to-transparent my-12"></div>
+
+                <p class="text-xs uppercase tracking-[0.3em] text-[#e5c98e]">
+                    Welcome back
+                </p>
+
+                <h1 class="font-serif text-5xl leading-tight mt-5">
+                    Your next great
+                    <span class="block text-[#e5c98e] italic">idea awaits.</span>
+                </h1>
+
+                <p class="text-[#ead8d2] leading-8 mt-6 max-w-sm">
+                    Sign in and continue building something meaningful
+                    with your team.
+                </p>
+            </div>
+
+            <div class="text-center mt-12">
+                <div class="text-6xl">🎄</div>
+                <p class="text-sm tracking-widest text-[#e5c98e] mt-3">
+                    YOUR WORKSPACE IS WAITING
+                </p>
+            </div>
+        </section>
+
+        <section class="bg-[#fffdf9] p-8 md:p-12 flex flex-col justify-center">
+
+            <p class="text-xs uppercase tracking-[0.25em] text-[#9b7540] font-bold">
+                Your workspace
+            </p>
+
+            <h2 class="font-serif text-4xl mt-3">Welcome back</h2>
+
+            <p class="text-[#8a7773] mt-2 mb-8">
+                Enter your credentials to continue.
+            </p>
+
+            <%
+                String error = (String) request.getAttribute("error");
+                if (error != null) {
+            %>
+                <div class="rounded-xl border border-red-200 bg-red-50 text-red-700
+                            px-4 py-3 mb-5 text-sm">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST" class="space-y-5">
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold mb-2">
+                        Email Address
+                    </label>
+                    <input id="email" name="email" type="email"
+                           placeholder="you@example.com" required
+                           class="w-full rounded-xl border border-[#e6d9cc] bg-[#fffefa]
+                                  px-4 py-3 outline-none focus:border-[#c6a15b]
+                                  focus:ring-4 focus:ring-[#c6a15b]/20">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold mb-2">
+                        Password
+                    </label>
+                    <input id="password" name="password" type="password"
+                           placeholder="Your password" required
+                           class="w-full rounded-xl border border-[#e6d9cc] bg-[#fffefa]
+                                  px-4 py-3 outline-none focus:border-[#c6a15b]
+                                  focus:ring-4 focus:ring-[#c6a15b]/20">
+                </div>
+
+                <button type="submit"
+                        class="w-full rounded-xl bg-gradient-to-r from-[#8f263d] to-[#641b31]
+                               py-3.5 text-white font-bold shadow-lg shadow-[#8f263d]/20
+                               hover:brightness-110 hover:-translate-y-0.5 transition">
+                    Sign In <span class="text-[#e5c98e]">✦</span>
+                </button>
+
+            </form>
+
+            <p class="text-center text-sm text-[#8a7773] mt-8">
+                Don't have an account?
+                <a href="/register" class="font-bold text-[#8f263d] hover:underline">
+                    Create one
+                </a>
+            </p>
+
+            <div class="text-center text-[#c6a15b] mt-8 tracking-[0.5em]">
+                ✦ ❄ ✦
+            </div>
+
+        </section>
+    </div>
+</main>
 
 </body>
 </html>

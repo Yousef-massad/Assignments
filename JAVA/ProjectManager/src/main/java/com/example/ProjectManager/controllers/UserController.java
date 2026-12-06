@@ -20,6 +20,12 @@ public class UserController {
         this.userService = userService;
     }
 
+    // Redirect to login page when the user visits the website
+    @GetMapping("/")
+    public String home(){
+        return "redirect:/login";
+    }
+
     // Show registration page
     @GetMapping("/register")
     public String registerPage(@ModelAttribute("user") User user) {
