@@ -49,15 +49,15 @@
 
 // displayStudent(updatedStudent);
 
-const employee = {
-    name: 'Elon',
-    age: 47,
-    company: 'Tesla'
-}
-const { name: otherName } = employee;
-//Predict the output
-// console.log(name);
-console.log(otherName);
+// const employee = {
+//     name: 'Elon',
+//     age: 47,
+//     company: 'Tesla'
+// }
+// const { name: otherName } = employee;
+// //Predict the output
+// // console.log(name);
+// console.log(otherName);
 
 // const cars = ['Tesla', 'Mercedes', 'Honda']
 // const [ randomCar ] = cars
@@ -97,3 +97,52 @@ console.log(otherName);
 // console.log(secondKey);
 // console.log(secondKey[0]);
 // console.log(willThisWork);
+
+// const user1 = {
+//     name: "Kermit",
+//     email: "kermit@sesame.org",
+//     friend: {
+//         name: "Miss Piggy",
+//         email: "piggy@sesame.org"
+//     }
+// }
+
+// console.log(user1.friend.name);
+
+class Vehicle {
+  constructor(manufacturer, model, color) {
+    this.miles = 0;
+    this.manufacturer = manufacturer;
+    this.model = model;
+    this.color = color;
+  }
+
+  drive() {
+    this.miles += 20;
+     console.log(`You drove your ${ this.constructor.name } and it now has ${this.miles} miles on it.`);
+  }
+
+  parentFunction() {
+        return "This is coming from the parent!";
+    }
+}
+
+class GT63 extends Vehicle {
+    constructor(color) {
+        super("Mercedes", "C63", color);
+    }
+    // simple function in the child class
+    childFunction() {
+        // by using super, we can call the parent method
+        const message = super.parentFunction();
+        console.log(message);
+    }
+}
+const gt63 = new GT63("Blue");
+gt63.childFunction();
+console.log(gt63);
+
+const car = new Vehicle("Mercedes", "GT63", "Matt Black");
+car.drive();
+console.log(car.miles); // 20
+console.log(car);
