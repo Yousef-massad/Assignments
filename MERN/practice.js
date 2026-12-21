@@ -1,15 +1,15 @@
-// const student = {
-//     name : "yousef",
-//     age : 21, 
-//     grades : [80,90,100],
-//     xp : 50
-// };
+const student = {
+    name : "yousef",
+    age : 21, 
+    grades : [80,90,100],
+    xp : 50
+};
 
-// const { name , grades, ...details} = student;
+const { name , grades, ...details} = student;
 
-// console.log(name);
-// console.log(grades);
-// console.log(details);
+console.log(name);
+console.log(grades);
+console.log(details);
 
 // const [ first, second, third] = grades;
 
@@ -109,40 +109,40 @@
 
 // console.log(user1.friend.name);
 
-class Vehicle {
-  constructor(manufacturer, model, color) {
-    this.miles = 0;
-    this.manufacturer = manufacturer;
-    this.model = model;
-    this.color = color;
-  }
+// class Vehicle {
+//   constructor(manufacturer, model, color) {
+//     this.miles = 0;
+//     this.manufacturer = manufacturer;
+//     this.model = model;
+//     this.color = color;
+//   }
 
-  drive() {
-    this.miles += 20;
-     console.log(`You drove your ${ this.constructor.name } and it now has ${this.miles} miles on it.`);
-  }
+//   drive() {
+//     this.miles += 20;
+//      console.log(`You drove your ${ this.constructor.name } and it now has ${this.miles} miles on it.`);
+//   }
 
-  parentFunction() {
-        return "This is coming from the parent!";
-    }
-}
+//   parentFunction() {
+//         return "This is coming from the parent!";
+//     }
+// }
 
-class GT63 extends Vehicle {
-    constructor(color) {
-        super("Mercedes", "C63", color);
-    }
-    // simple function in the child class
-    childFunction() {
-        // by using super, we can call the parent method
-        const message = super.parentFunction();
-        console.log(message);
-    }
-}
-const gt63 = new GT63("Blue");
-gt63.childFunction();
-console.log(gt63);
+// class GT63 extends Vehicle {
+//     constructor(color) {
+//         super("Mercedes", "C63", color);
+//     }
+//     // simple function in the child class
+//     childFunction() {
+//         // by using super, we can call the parent method
+//         const message = super.parentFunction();
+//         console.log(message);
+//     }
+// }
+// const gt63 = new GT63("Blue");
+// gt63.childFunction();
+// console.log(gt63);
 
-const car = new Vehicle("Mercedes", "GT63", "Matt Black");
-car.drive();
-console.log(car.miles); // 20
-console.log(car);
+// const car = new Vehicle("Mercedes", "GT63", "Matt Black");
+// car.drive();
+// console.log(car.miles); // 20
+// console.log(car);
