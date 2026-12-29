@@ -1,17 +1,17 @@
 import  Button  from "./components/Button";
 import { useState } from "react";
+import axios from "axios";
 
 
 function App() {
   const [pokemon, setPokemon] = useState([]);
-  function render(){
-    fetch("https://pokeapi.co/api/v2/pokemon?limit=1351")
-      .then(response => response.json())
-      .then(data => {
-        setPokemon(data.results)
-        console.log(data.count);
-console.log(data.results.length);
-      });
+      async function render() {
+    try {
+        const res = await axios.get("https://pokeapi.co/api/v2/pokemon?limit=1351")
+        setPokemon(res.data.results)
+    } catch (err) {
+        console.log(err);
+    }
     console.log("clicked")
   }
   return (
@@ -23,6 +23,6 @@ console.log(data.results.length);
     })}
 </ul>
     </>
-)}
-
+)
+}
 export default App;
